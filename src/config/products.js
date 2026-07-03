@@ -1,17 +1,25 @@
-const HONEY_IMAGES = [
+const SPRING_IMAGES = [
   '/assets/products/honey1.png',
   '/assets/products/honey2.png',
   '/assets/products/honey3.png',
   '/assets/products/honey4.png',
+];
+
+const SUMMER_IMAGES = [
   '/assets/products/honey5.png',
   '/assets/products/honey6.png',
   '/assets/products/honey7.png',
   '/assets/products/honey8.png',
+];
+
+const FALL_IMAGES = [
   '/assets/products/honey9.png',
   '/assets/products/honey10.png',
   '/assets/products/honey11.png',
   '/assets/products/honey12.png',
 ];
+
+export const SEASON_SLUGS = ['spring', 'summer', 'fall'];
 
 export const PRODUCTS = {
   spring: {
@@ -21,8 +29,8 @@ export const PRODUCTS = {
     tagline: 'Light & Floral',
     description: 'Harvested from early blossoms: apple, cherry, and wildflower. A bright, delicate honey with a clean finish. The lightest of our three harvests.',
     basePrice: 18,
-    images: HONEY_IMAGES,
-    heroImage: '/assets/products/special-reserve.jpg',
+    images: SPRING_IMAGES,
+    heroImage: SPRING_IMAGES[0],
     variants: {
       '8oz': {
         id: '8oz',
@@ -66,8 +74,8 @@ export const PRODUCTS = {
     tagline: 'Rich & Complex',
     description: 'Peak-season honey from goldenrod, clover, and black-eyed Susans. Fuller body, deeper color, and a warm floral complexity that develops as the hive works through the longest days.',
     basePrice: 18,
-    images: HONEY_IMAGES,
-    heroImage: '/assets/products/special-reserve.jpg',
+    images: SUMMER_IMAGES,
+    heroImage: SUMMER_IMAGES[0],
     variants: {
       '8oz': {
         id: '8oz',
@@ -111,8 +119,8 @@ export const PRODUCTS = {
     tagline: 'Dark & Bold',
     description: 'The last harvest of the year. Dark amber with notes of molasses and dried fruit. Our boldest, most sought-after honey. Limited quantities each season.',
     basePrice: 18,
-    images: HONEY_IMAGES,
-    heroImage: '/assets/products/special-reserve.jpg',
+    images: FALL_IMAGES,
+    heroImage: FALL_IMAGES[0],
     variants: {
       '8oz': {
         id: '8oz',

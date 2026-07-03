@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import PageWrapper from '../Layout/PageWrapper';
 import SEO from '../shared/SEO';
 import NotifyMe from '../shared/NotifyMe';
-import { PRODUCTS, BUNDLE } from '../../config/products';
+import { PRODUCTS, BUNDLE, SEASON_SLUGS } from '../../config/products';
 
 export default function HoneyTrio() {
   return (
@@ -25,9 +25,20 @@ export default function HoneyTrio() {
           <NotifyMe />
         </HeroContent>
         <HeroImages>
-          <JarImg src="/assets/products/honey1.png" alt="Spring" $rotate={-8} />
-          <JarImg src="/assets/products/honey5.png" alt="Summer" $rotate={0} $z={2} />
-          <JarImg src="/assets/products/honey9.png" alt="Fall" $rotate={8} />
+          {SEASON_SLUGS.map(slug => {
+            const p = PRODUCTS[slug];
+            const rotate = slug === 'spring' ? -8 : slug === 'summer' ? 0 : 8;
+            const z = slug === 'summer' ? 2 : 1;
+            return (
+              <JarImg
+                key={slug}
+                src={p.heroImage}
+                alt={p.name}
+                $rotate={rotate}
+                $z={z}
+              />
+            );
+          })}
         </HeroImages>
       </Hero>
 

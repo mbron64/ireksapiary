@@ -5,7 +5,7 @@ import PageWrapper from '../Layout/PageWrapper';
 import SEO from '../shared/SEO';
 import JarCarousel from '../Products/JarCarousel';
 import NotifyMe from '../shared/NotifyMe';
-import { PRODUCTS, BUNDLE } from '../../config/products';
+import { PRODUCTS, BUNDLE, SEASON_SLUGS } from '../../config/products';
 import { ACTIVE_HERO } from '../../config/heroes';
 
 function renderHeadline(str) {
@@ -51,7 +51,9 @@ export default function Home() {
         <SectionTitle>Straight from the Hive</SectionTitle>
 
         <ProductGrid>
-          {Object.values(PRODUCTS).map(product => (
+          {SEASON_SLUGS.map(slug => {
+            const product = PRODUCTS[slug];
+            return (
             <ProductCard key={product.id}>
               <CardImageWrap>
                 <Link to={`/products/${product.slug}`}>
@@ -65,7 +67,8 @@ export default function Home() {
                 <NotifyMe compact />
               </CardInfo>
             </ProductCard>
-          ))}
+            );
+          })}
         </ProductGrid>
       </Section>
 
@@ -80,7 +83,11 @@ export default function Home() {
           <BundleCTA to="/bundle/trio">Get the Trio</BundleCTA>
         </BundleContent>
         <BundleImages>
-          <JarCarousel images={PRODUCTS.spring.images} alt="Honey trio" autoSpin />
+          <JarCarousel
+            images={SEASON_SLUGS.map(slug => PRODUCTS[slug].heroImage)}
+            alt="Honey trio"
+            autoSpin
+          />
         </BundleImages>
       </BundleSection>
 

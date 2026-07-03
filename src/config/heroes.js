@@ -1,4 +1,4 @@
-import { PRODUCTS } from './products';
+import { PRODUCTS, SEASON_SLUGS } from './products';
 
 export const HEROES = {
   honey: {
@@ -7,7 +7,7 @@ export const HEROES = {
     cta: { label: 'Shop Honey', to: '/shop' },
     image: {
       type: 'carousel',
-      images: PRODUCTS.spring.images,
+      images: SEASON_SLUGS.map(slug => PRODUCTS[slug].heroImage),
       alt: "Irek's Raw Honey",
     },
   },
