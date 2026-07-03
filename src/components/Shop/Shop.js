@@ -4,7 +4,7 @@ import styled from 'styled-components';
 import PageWrapper from '../Layout/PageWrapper';
 import SEO from '../shared/SEO';
 import NotifyMe from '../shared/NotifyMe';
-import { PRODUCTS, BUNDLE } from '../../config/products';
+import { PRODUCTS, BUNDLE, SEASON_SLUGS } from '../../config/products';
 
 export default function Shop() {
   return (
@@ -23,7 +23,9 @@ export default function Shop() {
       </Header>
 
       <Grid>
-        {Object.values(PRODUCTS).map(product => (
+        {SEASON_SLUGS.map(slug => {
+          const product = PRODUCTS[slug];
+          return (
           <Card key={product.id}>
             <ImageWrap>
               <Link to={`/products/${product.slug}`}>
@@ -41,7 +43,8 @@ export default function Shop() {
               <NotifyMe compact />
             </Info>
           </Card>
-        ))}
+          );
+        })}
       </Grid>
 
       {/* Bundle section */}
